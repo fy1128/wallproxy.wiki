@@ -1,6 +1,6 @@
 * 自动代理(PAC)/智能代理简介及设置方法
  * 自动代理(PAC)
- * 自动代理(PAC)由浏览器直接判断是否需要代理。一个PAC文件是一个至少定义了一个JavaScript函数的文本文件。这个函数FindProxyForURL(url, host)有2个参数：url是将要访问的网址，host是一个由这个网址所衍生的域名，例如url为\“https://code.google.com/p/wallproxy/\”时，host为“code.google.com”。按照惯例，这个文件名字一般是proxy.pac。一个非常简单的PAC文件内容如下：
+ * 自动代理(PAC)由浏览器直接判断是否需要代理。一个PAC文件是一个至少定义了一个JavaScript函数的文本文件。这个函数FindProxyForURL(url, host)有2个参数：url是将要访问的网址，host是一个由这个网址所衍生的域名，例如url为“#https://code.google.com/p/wallproxy/”时，host为“code.google.com”。按照惯例，这个文件名字一般是proxy.pac。一个非常简单的PAC文件内容如下：
  ```javascript
  function FindProxyForURL(url, host) {
     if (url == 'http://www.baidu.com/') return 'DIRECT';
