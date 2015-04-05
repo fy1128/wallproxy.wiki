@@ -1,12 +1,14 @@
 * 自动代理(PAC)/智能代理简介及设置方法
  * 自动代理(PAC)
  * 自动代理(PAC)由浏览器直接判断是否需要代理。一个PAC文件是一个至少定义了一个JavaScript函数的文本文件。这个函数FindProxyForURL(url, host)有2个参数：url是将要访问的网址，host是一个由这个网址所衍生的域名，例如url为“https://code.google.com/p/wallproxy/”时，host为“code.google.com”。按照惯例，这个文件名字一般是proxy.pac。一个非常简单的PAC文件内容如下：
-```function FindProxyForURL(url, host) {
+```javascript
+function FindProxyForURL(url, host) {
    if (url == 'http://www.baidu.com/') return 'DIRECT';
    if (host == 'twitter.com') return 'SOCKS 127.0.0.10:7070';
    if (dnsResolve(host) == '10.0.0.100') return 'PROXY 127.0.0.1:8086;DIRECT';
    return 'DIRECT';
-}```
+}
+```
  * 首先看看“return”后面的那个字符串，它表示需要使用的代理，例如“ DIRECT ”为直连(即不使用代理)，“ PROXY ip:port ”表示HTTP代理，“ SOCKS ip:port ”表示SOCKS代理(注意SOCKS代理有SOCKS4/SOCKS5两种，PAC中的SOCKS表示哪一种与浏览器有关，一般为SOCKS4，有些浏览器支持使用“ SOCKS5 ip:port ”来表示SOCKS5代理)，“ PROXY ip1:port1; PROXY ip2:port2 ”表示如果前一个代理未工作则改走后一个备用代理。
  * 上面PAC的意思是：如果网址为http://www.baidu.com/则直连；如果域名为twitter.com则走SOCKS代理127.0.0.10:7070；如果通过dnsResolve函数解析域名得到的ip是10.0.0.100则尝试HTTP代理127.0.0.1:8086，若该代理当前未工作则直连；其他情况走默认代理，此处为直连。
  * PAC本质上就是一个JavaScript文件，所以JavaScript支持的字符串、正则表达式等操作都可以应用于url和host参数来辅助进行判断，从而实现很强大的代理选择，但也因此要求编写者具有一定的JavaScript知识。
